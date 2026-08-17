@@ -273,7 +273,11 @@ hr {
 }
 
 /* ============================================================
-   Adjustments to the source template
+   Adjustments to the base stylesheet
+
+   Everything below is a deliberate departure from the rules above, the
+   contrast fixes included. Change a base rule rather than growing this
+   block, so the two stay legible as separate decisions.
    ============================================================ */
 
 /* ---- Contrast ----

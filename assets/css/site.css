@@ -10,7 +10,7 @@ body {
   color: var(--ink);
   font-family: var(--sans);
   font-size: var(--t-body);
-  line-height: 1.62;
+  line-height: 1.68;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -57,10 +57,10 @@ a:focus-visible {
 
 .masthead__name {
   font-size: var(--t-display);
-  font-weight: 600;
-  letter-spacing: -0.035em;
-  line-height: 1.02;
-  margin-bottom: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+  margin-bottom: 1.15rem;
 }
 
 .masthead__bio {
@@ -166,17 +166,17 @@ a:focus-visible {
 .gauge__track {
   position: relative;
   height: 1.35rem;
-  border-left: 1px solid var(--rule-firm);
-  border-right: 1px solid var(--rule-firm);
+  border-left: 1px solid var(--gauge-line);
+  border-right: 1px solid var(--gauge-line);
 }
 
-/* the baseline itself — a plain hairline, never the accent */
+/* the baseline itself — plain grey, never the same weight as the measurement */
 .gauge__track::before {
   content: "";
   position: absolute;
   inset-inline: 0;
   top: 50%;
-  border-top: 1px solid var(--rule);
+  border-top: 1px solid var(--gauge-line);
 }
 
 .gauge__fill {
@@ -279,7 +279,6 @@ a:focus-visible {
 /* ---------- print ---------- */
 
 @media print {
-  body { background: #fff; color: #000; }
   a { border-bottom: none; }
-  .gauge__mark, .gauge__fill { background: #000; border-color: #000; }
+  .wrap { padding-top: 0; }
 }

@@ -28,7 +28,11 @@
 	<div class="container px-3 px-lg-5">
 		<article class="resume-wrapper mx-auto p-5 mb-5 my-5 shadow-lg">
 
-			<!-- ======= Header ======= -->
+			<!-- ============================================================
+			     HEADER — name, one-line role, contact
+			     Add a contact row by copying one <li>. The icon name comes
+			     from fontawesome.com/icons (fas = solid, fab = brand).
+			     ============================================================ -->
 			<div class="resume-header">
 				<div class="row align-items-center">
 					<div class="resume-title col-12 col-md-6 col-lg-8 col-xl-9">
@@ -39,6 +43,7 @@
 						<ul class="list-unstyled mb-0">
 							<li class="mb-2"><i class="fas fa-envelope-square fa-fw fa-lg me-2"></i><a class="resume-link" href="mailto:dongjin.ka7@gmail.com">dongjin.ka7@gmail.com</a></li>
 							<li class="mb-2"><i class="fab fa-github fa-fw fa-lg me-2"></i><a class="resume-link" href="https://github.com/dongjinka" target="_blank">github.com/dongjinka</a></li>
+							<li class="mb-2"><i class="fab fa-linkedin fa-fw fa-lg me-2"></i><a class="resume-link" href="https://www.linkedin.com/in/dongjinka/" target="_blank">LinkedIn</a></li>
 							<li class="mb-0"><i class="fas fa-map-marker-alt fa-fw fa-lg me-2"></i>Sejong, South Korea</li>
 						</ul>
 					</div>
@@ -47,11 +52,14 @@
 
 			<hr>
 
-			<!-- ======= Intro ======= -->
+			<!-- ============================================================
+			     INTRO — photograph and the two-sentence bio
+			     Replace assets/images/profile.svg with a real photo. A square
+			     JPEG works; the stylesheet crops it to a 140px circle.
+			     ============================================================ -->
 			<div class="resume-intro py-3">
 				<div class="row align-items-center">
 					<div class="col-12 col-md-3 col-xl-2 text-center">
-						<!-- TODO: replace with a photograph -->
 						<img class="resume-profile-image mb-3 mb-md-0 me-md-5 ms-md-0 rounded mx-auto"
 						     src="assets/images/profile.svg" alt="Dongjin Ka">
 					</div>
@@ -67,10 +75,20 @@
 			<div class="resume-body">
 				<div class="row">
 
-					<!-- ======= Main ======= -->
+					<!-- ########################################################
+					     MAIN COLUMN — things I did
+					     Reorder sections by moving a whole <section> block.
+					     ######################################################## -->
 					<div class="resume-main col-12 col-lg-8 col-xl-9 pe-0 pe-lg-5">
 
-						<!-- ------- Experience ------- -->
+						<!-- ============================================================
+						     EXPERIENCE
+						     One entry = one <div class="item mb-3"> block.
+						     Copy a whole block to add another.
+						       item-title  → role
+						       item-meta   → organisation | dates
+						       resume-list → bullets
+						     ============================================================ -->
 						<section class="work-section py-3">
 							<h3 class="text-uppercase resume-section-heading mb-4">Experience</h3>
 
@@ -112,28 +130,13 @@
 							</div>
 						</section>
 
-						<!-- ------- Publications ------- -->
-						<section class="project-section py-3">
-							<h3 class="text-uppercase resume-section-heading mb-4">Publications</h3>
-
-							<!-- 2026 -->
-							<div class="item mb-3">
-								<div class="item-heading row align-items-center mb-2">
-									<h4 class="item-title col-12 mb-2 mb-md-0">2026</h4>
-								</div>
-								<div class="item-content">
-									<ul class="list-unstyled resume-skills-list">
-										<!-- TODO: confirm the official title and the full author list before publishing -->
-										<li>SpecialEduBench: Measuring Knowledge, Skill, and Attitude of LLM Tutors for Autism Language Intervention</li>
-										<p><b>D Ka</b>, et al.<br>
-										<em>Under review</em>, 2026<br>
-										My contribution: built the skill axis and the LLM-judge pipeline that scores it, and validated the judge against the expert-scored set before using it for any reported number.</p>
-									</ul>
-								</div>
-							</div>
-						</section>
-
-						<!-- ------- Projects ------- -->
+						<!-- ============================================================
+						     PROJECTS
+						     Same block shape as Experience.
+						       item-title  → project name
+						       item-meta   → team size or context | dates
+						     Put a number in the last bullet where you have one.
+						     ============================================================ -->
 						<section class="work-section py-3">
 							<h3 class="text-uppercase resume-section-heading mb-4">Projects</h3>
 
@@ -209,11 +212,71 @@
 							</div>
 						</section>
 
+						<!-- ============================================================
+						     AWARDS
+						     Give each award the scale it was won at. "Grand Prize"
+						     alone carries about half the information that
+						     "Grand Prize, first of 20 teams" does.
+						     ============================================================ -->
+						<section class="work-section py-3">
+							<h3 class="text-uppercase resume-section-heading mb-4">Awards</h3>
+
+							<div class="item mb-3">
+								<div class="item-heading row align-items-center mb-2">
+									<h4 class="item-title col-12 col-md-6 col-lg-6 mb-2 mb-md-0">Grand Prize, TSUM Challenge</h4>
+									<div class="item-meta col-12 col-md-6 col-lg-6 text-muted text-start text-md-end">First of 20 teams | 2025</div>
+								</div>
+								<div class="item-content">
+									<ul class="resume-list" style="margin-top: -7px; margin-bottom: 20px;">
+										<li>Detecting LLM-generated text. RoBERTa and XGBoost ensemble.</li>
+									</ul>
+								</div>
+							</div>
+
+							<div class="item mb-3">
+								<div class="item-heading row align-items-center mb-2">
+									<h4 class="item-title col-12 col-md-6 col-lg-6 mb-2 mb-md-0">Grand Prize, Learning Portfolio Competition</h4>
+									<div class="item-meta col-12 col-md-6 col-lg-6 text-muted text-start text-md-end">Korea University Sejong | 2025</div>
+								</div>
+							</div>
+						</section>
+
+						<!-- ============================================================
+						     PUBLICATIONS
+						     Year headings group the entries. Format per entry:
+						       <li>Title</li>
+						       <p>Authors with <b>your name</b> in bold<br>
+						          <em>Venue</em>, year</p>
+						     Fill in the title and author list when they are settled.
+						     Do not name the venue while the paper is under review.
+						     ============================================================ -->
+						<section class="project-section py-3">
+							<h3 class="text-uppercase resume-section-heading mb-4">Publications</h3>
+
+							<div class="item mb-3">
+								<div class="item-heading row align-items-center mb-2">
+									<h4 class="item-title col-12 mb-2 mb-md-0">2026</h4>
+								</div>
+								<div class="item-content">
+									<ul class="list-unstyled resume-skills-list">
+										<li>SpecialEduBench &mdash; a benchmark for LLM tutors in autism language intervention, scored on knowledge, skill, and attitude</li>
+										<p><em>Under review</em>, 2026<br>
+										My contribution: built the skill axis and the LLM-judge pipeline that scores it, and validated the judge against the expert-scored set before using it for any reported number.</p>
+									</ul>
+								</div>
+							</div>
+						</section>
+
 					</div>
 
-					<!-- ======= Aside ======= -->
+					<!-- ########################################################
+					     SIDE COLUMN — facts about me
+					     Headings render smaller here by design.
+					     ######################################################## -->
 					<aside class="resume-aside col-12 col-lg-4 col-xl-3 px-lg-4 pb-lg-4">
 
+						<!-- One entry = one <li> with three lines:
+						     resume-degree / resume-degree-org / resume-degree-time -->
 						<section class="education-section py-3">
 							<h3 class="text-uppercase resume-section-heading mb-4">Education</h3>
 							<ul class="list-unstyled resume-education-list">
@@ -225,22 +288,7 @@
 							</ul>
 						</section>
 
-						<section class="awards-section py-3">
-							<h3 class="text-uppercase resume-section-heading mb-4">Awards</h3>
-							<ul class="list-unstyled resume-awards-list">
-								<li class="mb-3">
-									<div class="resume-degree font-weight-bold">Grand Prize, TSUM Challenge</div>
-									<div class="resume-degree-org text-muted">Detecting LLM-generated text. RoBERTa and XGBoost ensemble. First of 20 teams.</div>
-									<div class="resume-degree-time text-muted">2025</div>
-								</li>
-								<li>
-									<div class="resume-degree font-weight-bold">Grand Prize, Learning Portfolio Competition</div>
-									<div class="resume-degree-org text-muted">Korea University Sejong</div>
-									<div class="resume-degree-time text-muted">2025</div>
-								</li>
-							</ul>
-						</section>
-
+						<!-- Plain one-line lists. Add or remove <li> rows. -->
 						<section class="certifications-section py-3">
 							<h3 class="text-uppercase resume-section-heading mb-4">Certifications</h3>
 							<ul class="list-unstyled resume-lang-list">

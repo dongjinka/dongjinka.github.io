@@ -1,0 +1,63 @@
+/* Design tokens.
+   Palette carried over from the slide decks in 2026-particle-accelerator
+   and 2026-computer-network: a warm near-black rather than pure black,
+   a three-step ink hierarchy, and a single accent reserved for measured values. */
+
+:root {
+  color-scheme: dark light;
+
+  /* Surface — warm charcoal, not #000 */
+  --bg:        #15120f;
+  --surface:   #1e1916;
+  --rule:      rgba(236, 231, 223, 0.13);
+  --rule-firm: rgba(236, 231, 223, 0.28);
+
+  /* Ink — three steps */
+  --ink:       #ece7df;
+  --muted:     #9a948e;
+  --faint:     rgba(236, 231, 223, 0.45);
+
+  /* The only accent. It means "this is a number I measured."
+     Never used for decoration. */
+  --measure:      oklch(0.74 0.14 305);
+  --measure-soft: oklch(0.74 0.14 305 / 0.18);
+
+  --focus: oklch(0.82 0.10 305);
+
+  /* Type */
+  --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+          "Liberation Mono", monospace;
+
+  --t-display: clamp(2.4rem, 7vw, 3.9rem);
+  --t-lead:    clamp(1.02rem, 2.2vw, 1.12rem);
+  --t-title:   1.1rem;
+  --t-body:    0.985rem;
+  --t-meta:    0.82rem;
+  --t-label:   0.72rem;
+
+  /* Rhythm */
+  --measure-width: 40rem;   /* line length ceiling */
+  --gap-section:   4.25rem;
+  --gap-item:      2.5rem;
+  --label-col:     7.5rem;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg:        #faf7f2;
+    --surface:   #f1ece4;
+    --rule:      rgba(28, 22, 16, 0.14);
+    --rule-firm: rgba(28, 22, 16, 0.32);
+
+    --ink:       #1c1610;
+    --muted:     #5f584f;
+    --faint:     rgba(28, 22, 16, 0.5);
+
+    --measure:      oklch(0.48 0.16 305);
+    --measure-soft: oklch(0.48 0.16 305 / 0.16);
+
+    --focus: oklch(0.42 0.18 305);
+  }
+}

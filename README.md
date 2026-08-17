@@ -4,43 +4,47 @@ Personal site. One `index.html`, no build step.
 
 ```
 index.html                 all content
-assets/css/style.css       LEAP LAB template + a short override block at the end
-assets/images/profile.svg  placeholder, replace with a photograph
+assets/css/style.css       base stylesheet + an override block at the end
+assets/images/profile.jpg  profile photograph
 ```
+
+Bootstrap 5.3.2, Pretendard, and FontAwesome load from a CDN. Everything else
+is in this repository.
 
 ## Editing
 
-Everything lives in `index.html`. Each section is fenced by a comment banner
-that says what the block is and how to add another one. Search for the banner
-name to jump there:
+All content lives in `index.html`. Each section starts with a one-line comment
+marker, so searching for the name jumps you there.
 
-| Section | Where | Shape |
+| Marker | Holds | One entry is |
 |---|---|---|
-| Contact rows | `HEADER` | one `<li>` per row |
-| Bio, photo | `INTRO` | one `<p>` |
-| Experience, Projects, Awards | `EXPERIENCE` / `PROJECTS` / `AWARDS` | one `<div class="item mb-3">` per entry |
-| Publications | `PUBLICATIONS` | year heading, then `<li>` title + `<p>` authors and venue |
-| Education, Certifications, Research Interests | side column | one `<li>` per row |
+| `Header` | name, role, contact | one `<li>` per contact row |
+| `Intro` | photograph, bio | one `<p>` |
+| `Experience` `Projects` `Awards` | main column | one `<div class="item mb-3">` |
+| `Side column` | education, research interests | one `<li>` per row |
 
-To add an entry, copy a whole `<div class="item mb-3">` block and change the
-three parts inside it:
+To add an entry, copy a whole `item` block and change the four parts:
 
 ```html
 <div class="item mb-3">
-  <div class="item-heading row align-items-center mb-2">
-    <h4 class="item-title col-12 col-md-6 col-lg-6 mb-2 mb-md-0">Title</h4>
-    <div class="item-meta col-12 col-md-6 col-lg-6 text-muted text-start text-md-end">Context | Dates</div>
+  <div class="item-heading">
+    <h4 class="item-title">Title</h4>
+    <div class="item-date">Mon. YYYY - Mon. YYYY</div>
   </div>
+  <div class="item-meta">Team size, course, or organisation</div>
   <div class="item-content">
-    <ul class="resume-list" style="margin-top: -7px; margin-bottom: 20px;">
-      <li>One point per line.</li>
+    <ul class="resume-list">
+      <li>One point per line. Put a number in it where you have one.</li>
     </ul>
   </div>
 </div>
 ```
 
+Dates are written `Mon. YYYY`, with `May` unabbreviated and open ranges ending
+in `Present`.
+
 To move a section, cut the whole `<section>` block and paste it elsewhere in
-the same column. Main column is for things you did; the side column is for
+the same column. The main column is for things you did; the side column is for
 facts about you, and its headings render smaller by design.
 
 ## Preview and deploy
@@ -50,12 +54,14 @@ python3 -m http.server 8731     # then open http://localhost:8731
 git add -A && git commit -m "..." && git push
 ```
 
-GitHub Pages serves `main` directly. Pushing is the deploy.
+GitHub Pages serves `main` directly, so pushing is the deploy. It takes about
+a minute.
 
 ## Two things that are easy to break
 
 - Keep every number and title in the HTML itself. Nothing here may be rendered
-  by `fetch()` — archivers and recruiters' tools read the served markup, not the
+  by `fetch()` — archivers and search crawlers read the served markup, not the
   DOM after JavaScript runs.
-- The override block at the bottom of `style.css` exists only to fix two
-  contrast values. Change the template section instead of growing it.
+- The override block at the bottom of `style.css` holds the deliberate
+  departures from the base stylesheet, including two contrast fixes. Change the
+  base rules rather than growing the block.

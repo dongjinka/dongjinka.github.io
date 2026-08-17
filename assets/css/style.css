@@ -290,7 +290,7 @@ hr {
 
 /* ---- Type ----
    Pretendard, and 15px/1.62 instead of 14px with the default leading.
-   Sizes follow jeromee2.github.io, which runs 15px at 1.58. */
+   Comparable personal pages sit around 15px at 1.58. */
 
 body {
     font-family: "Pretendard Variable", Pretendard, -apple-system,
@@ -326,9 +326,9 @@ body {
     line-height: 1.8;
 }
 
-/* One line stating what he is after, set above the bio the way
-   jeromee2.github.io opens its About band. Needs the extra class in the
-   selector because .resume-intro p already carries the body size. */
+/* One line stating what he is after, set above the bio. Needs the extra
+   class in the selector because .resume-intro p already carries the body
+   size. */
 .resume-intro p.resume-statement {
     font-size: 1.45rem;
     font-weight: 500;
@@ -363,8 +363,8 @@ body {
 /* ---- Room ----
    The template packs the card at a flat 3rem with sections at py-3 and items
    at mb-3, which reads dense once entries carry more than one line. The card
-   is wider and its padding scales with the viewport, roughly matching
-   jeromee2.github.io, whose sheet runs 1088px at this width.
+   is wider and its padding scales with the viewport, landing near the
+   1100px that comparable pages use at this width.
 
    Bootstrap's spacing utilities carry !important, so mb-3 and friends beat a
    plain rule here. Anything competing with a utility class has to say so. */

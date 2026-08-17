@@ -1,20 +1,25 @@
 # dongjinka.github.io
 
-Personal site. Plain static HTML and CSS, no build step.
+Personal site. Single `index.html`, no build step.
 
 ```
 index.html
-assets/css/tokens.css   design tokens (palette, type, rhythm)
-assets/css/site.css     layout and components
+assets/css/style.css      LEAP LAB template + a short override block at the end
+assets/images/profile.svg placeholder, replace with a photograph
 ```
 
-Deployed with GitHub Pages from `main`. Editing a file and pushing is the whole
-deploy process.
+The layout, class names, and stylesheet come from the LEAP LAB pages
+(codingchild2424.github.io/unggilee), so this reads as the same family when
+someone opens both. Bootstrap 5.3.2, Roboto, and FontAwesome load from the
+same CDNs the reference page uses.
 
-Two rules that are easy to break later:
+Two things that are easy to break later:
 
-- Keep every number and every project title in the HTML itself. Nothing on this
-  page may be rendered by `fetch()` — recruiters' tools and archivers read the
-  served markup, not the DOM after JavaScript runs.
-- The accent color means "this is a value I measured." Do not use it for
-  decoration.
+- Keep every number and title in the HTML itself. Nothing here may be rendered
+  by `fetch()` — archivers and recruiters' tools read the served markup, not the
+  DOM after JavaScript runs.
+- The override block at the bottom of `style.css` exists only to fix two
+  contrast values. Do not grow it into a second stylesheet; change the template
+  section instead.
+
+Deployed with GitHub Pages from `main`.

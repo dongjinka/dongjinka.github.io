@@ -300,7 +300,11 @@ body {
 }
 
 .resume-name {
-    letter-spacing: 0.02em;      /* 0.05em is loose for a two-word name */
+    /* Scales instead of stepping down at 767px, since this rule comes after
+       the template's media query and would otherwise win at every width. */
+    font-size: clamp(1.8rem, 6.5vw, 2.6rem);
+    letter-spacing: 0.015em;     /* 0.05em is loose for a two-word name */
+    line-height: 1.15;
 }
 
 .resume-tagline {
@@ -314,33 +318,66 @@ body {
 }
 
 /* ---- Room ----
-   The template packs sections at py-3 and items at mb-3, which reads dense
-   once entries carry more than one line. Roughly doubled. */
+   The template packs the card at a flat 3rem with sections at py-3 and items
+   at mb-3, which reads dense once entries carry more than one line. The card
+   is wider and its padding scales with the viewport, roughly matching
+   jeromee2.github.io, whose sheet runs 1088px at this width.
+
+   Bootstrap's spacing utilities carry !important, so mb-3 and friends beat a
+   plain rule here. Anything competing with a utility class has to say so. */
 
 .resume-wrapper {
-    padding: clamp(1.5rem, 4.5vw, 3.75rem) !important;
+    --card-pad: clamp(1.5rem, 4.5vw, 4.5rem);
+    max-width: 1120px;
+    padding: var(--card-pad) !important;
+}
+
+/* Rules run the full width of the card rather than stopping at the padding,
+   so each band reads as its own register. */
+hr {
+    margin: 2rem calc(-1 * var(--card-pad));
+}
+
+.resume-intro {
+    padding: 1.25rem 0 !important;
 }
 
 .resume-main > section {
-    padding: 1.5rem 0 2.5rem;
+    padding: 1.75rem 0 3rem !important;
 }
 
 .resume-aside > section {
-    padding: 1.25rem 0 2rem;
+    padding: 1.5rem 0 2.25rem !important;
+}
+
+.resume-main > section:first-child,
+.resume-aside > section:first-child {
+    padding-top: 0.5rem !important;
 }
 
 .resume-section-heading {
-    margin-bottom: 1.85rem !important;
-    padding-bottom: 0.7rem;
+    font-size: 1.15rem;
+    margin-bottom: 1.9rem !important;
+    padding-bottom: 0.75rem;
     letter-spacing: 0.1em;
 }
 
 .item {
-    margin-bottom: 2.25rem;
+    margin-bottom: 2.5rem !important;
 }
 
 .resume-main > section .item:last-child {
-    margin-bottom: 0;
+    margin-bottom: 0 !important;
+}
+
+/* The side column runs out of content long before the main one does. Pinning
+   it keeps that space in use instead of leaving half a page blank. */
+@media (min-width: 992px) {
+    .resume-aside {
+        position: sticky;
+        top: 2rem;
+        align-self: flex-start;
+    }
 }
 
 /* ---- Entry heading ----
@@ -354,7 +391,7 @@ body {
 }
 
 .item-title {
-    font-size: 1.06rem;
+    font-size: 1.12rem;
     line-height: 1.45;
     margin-bottom: 0.3rem;
 }
@@ -400,12 +437,6 @@ body {
 
 .resume-degree-org {
     margin-bottom: 0.1rem;
-}
-
-/* ---- Rules ---- */
-
-hr {
-    margin: 1.75rem 0;
 }
 
 /* Long unbroken strings — a URL, a model name — should wrap rather than

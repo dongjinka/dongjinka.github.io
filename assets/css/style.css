@@ -272,15 +272,149 @@ hr {
     }
 }
 
-/* ======= Overrides =======
-   Two values changed from the source template, both for contrast.
-   #999 on white is 2.85:1 and #d4d4d4 is 1.48:1; at these sizes WCAG AA
-   asks for 4.5:1. Everything else is the template as-is. */
+/* ============================================================
+   Adjustments to the source template
+   ============================================================ */
+
+/* ---- Contrast ----
+   #999 on white is 2.85:1 and #d4d4d4 is 1.48:1. WCAG AA asks for 4.5:1
+   at the sizes these are used. */
 
 .item-meta {
-    color: #767676 !important;   /* was #999  — 4.5:1 */
+    color: #767676 !important;   /* was #999      — 4.5:1 */
 }
 
 .footer {
-    color: #8c8c8c;              /* was #d4d4d4 — 3.4:1 */
+    color: #8c8c8c;              /* was #d4d4d4   — 3.4:1 */
+}
+
+/* ---- Type ----
+   Pretendard, and 15px/1.62 instead of 14px with the default leading.
+   Sizes follow jeromee2.github.io, which runs 15px at 1.58. */
+
+body {
+    font-family: "Pretendard Variable", Pretendard, -apple-system,
+                 BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.62;
+}
+
+.resume-name {
+    letter-spacing: 0.02em;      /* 0.05em is loose for a two-word name */
+}
+
+.resume-tagline {
+    font-size: 1.05rem;
+    margin-top: 0.35rem;
+}
+
+.resume-intro p {
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+/* ---- Room ----
+   The template packs sections at py-3 and items at mb-3, which reads dense
+   once entries carry more than one line. Roughly doubled. */
+
+.resume-wrapper {
+    padding: clamp(1.5rem, 4.5vw, 3.75rem) !important;
+}
+
+.resume-main > section {
+    padding: 1.5rem 0 2.5rem;
+}
+
+.resume-aside > section {
+    padding: 1.25rem 0 2rem;
+}
+
+.resume-section-heading {
+    margin-bottom: 1.85rem !important;
+    padding-bottom: 0.7rem;
+    letter-spacing: 0.1em;
+}
+
+.item {
+    margin-bottom: 2.25rem;
+}
+
+.resume-main > section .item:last-child {
+    margin-bottom: 0;
+}
+
+/* ---- Entry heading ----
+   The template puts the title and the meta line side by side at col-md-6
+   each. A title such as "Undergraduate Research Program (S-CURT)" does not
+   fit half a column and breaks mid-phrase, so they stack instead — the same
+   arrangement jonbarron.info uses for title, authors, and venue. */
+
+.item-heading {
+    margin-bottom: 0.85rem !important;
+}
+
+.item-title {
+    font-size: 1.06rem;
+    line-height: 1.45;
+    margin-bottom: 0.3rem;
+}
+
+.item-meta {
+    font-size: 0.82rem;
+    line-height: 1.5;
+}
+
+/* ---- Bullets ---- */
+
+.resume-list {
+    padding-left: 1.15rem;
+    margin-bottom: 0;
+}
+
+.resume-list li {
+    margin-bottom: 0.55rem;
+    line-height: 1.75;
+}
+
+.resume-list li:last-child {
+    margin-bottom: 0;
+}
+
+.item-content p,
+.resume-skills-list p {
+    line-height: 1.75;
+}
+
+/* ---- Side column ---- */
+
+.resume-education-list li,
+.resume-awards-list li,
+.resume-lang-list li {
+    line-height: 1.6;
+}
+
+.resume-degree {
+    margin-bottom: 0.2rem;
+    line-height: 1.45;
+}
+
+.resume-degree-org {
+    margin-bottom: 0.1rem;
+}
+
+/* ---- Rules ---- */
+
+hr {
+    margin: 1.75rem 0;
+}
+
+/* Long unbroken strings — a URL, a model name — should wrap rather than
+   push the card wider than the viewport. */
+
+.item-title,
+.item-meta,
+.resume-list li,
+.resume-degree,
+.resume-skills-list li {
+    overflow-wrap: break-word;
 }

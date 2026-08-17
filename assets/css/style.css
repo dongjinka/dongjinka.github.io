@@ -303,18 +303,61 @@ body {
     /* Scales instead of stepping down at 767px, since this rule comes after
        the template's media query and would otherwise win at every width. */
     font-size: clamp(1.8rem, 6.5vw, 2.6rem);
+    /* The template asks for 900. Pretendard at its heaviest reads as a
+       different face next to the 400 body, so this sits at 700. */
+    font-weight: 700;
     letter-spacing: 0.015em;     /* 0.05em is loose for a two-word name */
     line-height: 1.15;
 }
 
+/* Role on the first line, department and university on the second, the way
+   the reference pages carry it. The template sets 300, which reads faint for
+   the two lines that say where he is; 400 holds without shouting. */
 .resume-tagline {
     font-size: 1.05rem;
-    margin-top: 0.35rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #55595e;
+    margin-top: 0.4rem;
 }
 
 .resume-intro p {
     font-size: 1rem;
     line-height: 1.8;
+}
+
+/* One line stating what he is after, set above the bio the way
+   jeromee2.github.io opens its About band. Needs the extra class in the
+   selector because .resume-intro p already carries the body size. */
+.resume-intro p.resume-statement {
+    font-size: 1.45rem;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: -0.012em;
+    color: #2d2d2d;
+    margin-bottom: 1.1rem;
+    max-width: 30ch;
+}
+
+@media (max-width: 767px) {
+    .resume-intro p.resume-statement {
+        font-size: 1.25rem;
+        max-width: none;
+    }
+}
+
+.resume-intro p b {
+    color: #2d2d2d;
+    font-weight: 600;
+}
+
+/* A short framing paragraph under a section heading, before its entries.
+   jonbarron.info opens its paper list this way. */
+.section-intro {
+    font-size: 0.95rem;
+    line-height: 1.78;
+    color: #545454;
+    margin-bottom: 2.25rem;
 }
 
 /* ---- Room ----
@@ -370,35 +413,68 @@ hr {
     margin-bottom: 0 !important;
 }
 
-/* The side column runs out of content long before the main one does. Pinning
-   it keeps that space in use instead of leaving half a page blank. */
+/* The side column stays put; it scrolls with the page like the main one. */
 @media (min-width: 992px) {
     .resume-aside {
-        position: sticky;
-        top: 2rem;
         align-self: flex-start;
     }
 }
 
 /* ---- Entry heading ----
-   The template puts the title and the meta line side by side at col-md-6
-   each. A title such as "Undergraduate Research Program (S-CURT)" does not
-   fit half a column and breaks mid-phrase, so they stack instead — the same
-   arrangement jonbarron.info uses for title, authors, and venue. */
+   Résumé shape: the title on the left, the dates flush right on the same
+   line, and the organisation on its own line beneath. The template put the
+   title and the whole meta string in two half-width columns, which pushed
+   the dates right but broke long titles like "Undergraduate Research
+   Program (S-CURT)" mid-phrase. Splitting the date out of the meta gives the
+   title the full line and still lands the dates on the right. */
 
 .item-heading {
-    margin-bottom: 0.85rem !important;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 0.15rem !important;
 }
 
 .item-title {
     font-size: 1.12rem;
     line-height: 1.45;
-    margin-bottom: 0.3rem;
+    margin-bottom: 0;
+}
+
+.item-date {
+    flex: 0 0 auto;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: #767676;
+    white-space: nowrap;
 }
 
 .item-meta {
     font-size: 0.82rem;
     line-height: 1.5;
+    margin-bottom: 0.9rem;
+}
+
+/* Below this width the two would fight for the line. */
+@media (max-width: 575px) {
+    .item-heading {
+        display: block;
+    }
+    .item-date {
+        margin-top: 0.2rem;
+    }
+}
+
+/* ---- Section headings ----
+   Set in title case now, so the tracking that suited all caps comes off. */
+
+.resume-section-heading {
+    letter-spacing: 0.01em;
+}
+
+.resume-name {
+    letter-spacing: -0.005em;
 }
 
 /* ---- Bullets ---- */
